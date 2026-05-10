@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Anonymous Confession Board</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-content">
+      <div class="logo">
+        <i class="fas fa-mask"></i>
+        <span>Confession Board</span>
+      </div>
+      <button class="teacher-btn" onclick="toggleTeacherPanel()">
+        <i class="fas fa-chalkboard-teacher"></i> Teacher Login
+      </button>
+    </div>
+  </header>
+
+  <!-- TEACHER LOGIN PANEL -->
+  <div class="teacher-panel" id="teacherPanel">
+    <div class="teacher-panel-inner">
+      <h3><i class="fas fa-lock"></i> Teacher Access</h3>
+      <input type="password" id="teacherPassword" placeholder="Enter password..."/>
+      <button onclick="teacherLogin()">Login</button>
+      <button class="cancel-btn" onclick="toggleTeacherPanel()">Cancel</button>
+      <p class="login-msg" id="loginMsg"></p>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- POST CONFESSION -->
+    <section class="post-section">
+      <div class="post-card">
+        <h2><i class="fas fa-comment-dots"></i> Share Anonymously</h2>
+        <p class="subtitle">Apna sawaal ya doubt anonymously post karein — koi naam nahi, koi dar nahi!</p>
+        <textarea id="confessionText" placeholder="Apna sawaal ya doubt yahan likhein..." rows="4"></textarea>
+        <button class="post-btn" onclick="postConfession()">
+          <i class="fas fa-paper-plane"></i> Post Anonymously
+        </button>
+        <p class="post-msg" id="postMsg"></p>
+      </div>
+    </section>
+
+    <!-- CONFESSIONS LIST -->
+    <section class="confessions-section">
+      <h2 class="section-title">
+        <i class="fas fa-comments"></i> Class Confessions
+        <span class="count-badge" id="countBadge">0</span>
+      </h2>
+      <div class="confessions-list" id="confessionsList">
+        <div class="loading">
+          <i class="fas fa-spinner fa-spin"></i> Loading...
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- TEACHER REPLY MODAL -->
+  <div class="modal" id="replyModal">
+    <div class="modal-inner">
+      <h3><i class="fas fa-reply"></i> Reply to Confession</h3>
+      <p id="modalConfessionText"></p>
+      <textarea id="replyText" placeholder="Apna jawab likhein..." rows="4"></textarea>
+      <div class="modal-btns">
+        <button onclick="submitReply()">Submit Reply</button>
+        <button class="cancel-btn" onclick="closeModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+  <div class="overlay" id="overlay" onclick="closeModal()"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
